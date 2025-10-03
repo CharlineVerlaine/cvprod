@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Charline Verlaine — Portfolio & services créatifs</title>
+  <meta name="description" content="Portfolio de Charline Verlaine — créative visuelle. Sélection de travaux, services, à propos et contact. Site rapide, SEO‑friendly, prêt pour Google." />
+  <link rel="canonical" href="https://charlineverlaine.fr/" />
+  <meta name="robots" content="index,follow" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Charline Verlaine — Portfolio" />
+  <meta property="og:description" content="Sélection de projets, prestations, et contact." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://charlineverlaine.fr/" />
+  <meta property="og:image" content="/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Preconnect fonts (rapide) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- JSON‑LD Person + Website (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Charline Verlaine",
+    "url": "https://charlineverlaine.fr/",
+    "image": "https://charlineverlaine.fr/assets/portrait.jpg",
+    "jobTitle": "Créative visuelle",
+    "sameAs": [
+      "https://www.instagram.com/",
+      "https://www.linkedin.com/"
+    ]
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#0b1026;
+      --bg-2:#0f172a;
+      --card:#0f172a;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --accent:#38bdf8; /* sky-400 */
+      --primary:#22c55e; /* green-500 */
+      --ring: rgba(56,189,248,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:linear-gradient(180deg,var(--bg-2) 0%, var(--bg) 100%);color:var(--text)}
+    a{color:var(--accent);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;background:rgba(11,16,38,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(148,163,184,.08);z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo-badge{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--primary));display:grid;place-items:center;color:#0b1026;font-weight:800}
+    nav a{margin-left:18px;color:var(--text);opacity:.85}
+    nav a[aria-current="page"],nav a:hover{opacity:1}
+
+    /* Sections */
+    main section{padding:60px 0}
+    .h1{font-size:44px;line-height:1.1;margin:14px 0 12px}
+    .lead{color:var(--muted);font-size:18px}
+    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(148,163,184,.25);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:14px;border:1px solid rgba(148,163,184,.15);background:#0e152e;color:var(--text);cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px -12px rgba(56,189,248,.35)}
+    .btn.primary{background:linear-gradient(135deg,var(--primary),#34d399);color:#0b1026;border:none}
+    .muted{color:var(--muted)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;padding:72px 0}
+
+    /* Grid portfolio */
+    .grid{display:grid;gap:18px}
+    .grid.portfolio{grid-template-columns:repeat(3,1fr)}
+    .card{background:rgba(17,24,39,.6);border:1px solid rgba(148,163,184,.12);border-radius:18px;overflow:hidden}
+    figure{margin:0}
+    .card img{aspect-ratio: 4/3; object-fit:cover}
+    .card .meta{padding:14px 16px;border-top:1px solid rgba(148,163,184,.12)}
+
+    /* Services */
+    .price{font-size:28px;font-weight:800}
+    .list{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(148,163,184,.12);padding:24px 0;color:var(--muted)}
+
+    /* Modal project */
+    dialog{border:none;border-radius:22px;background:rgba(15,23,42,.98);color:var(--text);padding:0;max-width:900px;width:90vw}
+    dialog::backdrop{background:rgba(0,0,0,.6)}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(148,163,184,.12)}
+    .modal-body{padding:12px 18px}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid.portfolio{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Navigation principale">
+      <a class="logo" href="#top" aria-label="Accueil">
+        <div class="logo-badge">CV</div>
+        <span>Charline Verlaine</span>
+      </a>
+      <nav>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div>
+        <span class="pill">🎯 Créative visuelle</span>
+        <h1 class="h1">Projets visuels & direction artistique pour marques et indépendants.</h1>
+        <p class="lead">Sélection de travaux récents, prestations sur‑mesure et contact direct. Site rapide, accessible et optimisé pour le référencement.</p>
+        <div style="display:flex;gap:12px;margin-top:18px">
+          <a class="btn primary" href="#portfolio">Voir les projets</a>
+          <a class="btn" href="#contact">Demander un devis</a>
+        </div>
+      </div>
+      <div>
+        <img loading="eager" width="1200" height="800" alt="Aperçu de projets de Charline Verlaine" src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1200&auto=format&fit=crop" style="border-radius:20px;border:1px solid rgba(148,163,184,.2)"/>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" aria-labelledby="portfolio-title">
+      <h2 id="portfolio-title">Portfolio</h2>
+      <p class="muted">Une sélection courte et claire. Chaque projet a une page dédiée (ou une fiche détaillée dans une fenêtre). Balises ALT, titres et textes descriptifs inclus.</p>
+
+      <div class="grid portfolio" style="margin-top:18px">
+        <!-- Projet 1 -->
+        <article class="card" itemscope itemtype="https://schema.org/CreativeWork">
+          <figure>
+            <img loading="lazy" width="1200" height="900" src="/assets/projet-1.jpg" alt="Identité visuelle pour la marque A : logo, palette et typographies" itemprop="image" />
+          </figure>
+          <div class="meta">
+            <h3 itemprop="name">Identité de marque — Valbiotis</h3>
+            <p class="muted" itemprop="description">DA complète : logo, couleurs, typographies, guidelines & applications.</p>
+            <a class="btn" href="#projet-valbiotis" aria-label="Voir le projet Valbiotis">Voir le projet</a>
+          </div>
+        </article>
+
+        <!-- Projet 2 -->
+        <article class="card" itemscope itemtype="https://schema.org/CreativeWork">
+          <figure>
+            <img loading="lazy" width="1200" height="900" src="/assets/projet-2.jpg" alt="Direction artistique d'une campagne social media pour la startup B" itemprop="image" />
+          </figure>
+          <div class="meta">
+            <h3 itemprop="name">Campagne social — Startup B</h3>
+            <p class="muted" itemprop="description">Concept, DA, formats courts, déclinaisons stories.</p>
+            <button class="btn" data-open="p2">Voir le projet</button>
+          </div>
+        </article>
+
+        <!-- Projet 3 -->
+        <article class="card" itemscope itemtype="https://schema.org/CreativeWork">
+          <figure>
+            <img loading="lazy" width="1200" height="900" src="/assets/projet-3.jpg" alt="Série photo éditoriale : mise en scène et retouches" itemprop="image" />
+          </figure>
+          <div class="meta">
+            <h3 itemprop="name">Série éditoriale</h3>
+            <p class="muted" itemprop="description">Shooting, sélection, étalonnage. Publication print & web.</p>
+            <button class="btn" data-open="p3">Voir le projet</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Services</h2>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
+        <div class="card" itemscope itemtype="https://schema.org/Service" style="padding:18px">
+          <h3 itemprop="name">Identité visuelle</h3>
+          <p class="muted" itemprop="description">Logo, palettes, typos, guidelines. Livraison de fichiers prêts pour l'impression et le web.</p>
+          <p class="price">Forfait à partir de 650€</p>
+        </div>
+        <div class="card" itemscope itemtype="https://schema.org/Service" style="padding:18px">
+          <h3 itemprop="name">Direction artistique</h3>
+          <p class="muted" itemprop="description">Concept créatif, moodboards, déclinaisons multi‑support (social, print, web).</p>
+          <p class="price">Sur devis</p>
+        </div>
+        <div class="card" itemscope itemtype="https://schema.org/Service" style="padding:18px">
+          <h3 itemprop="name">Création de site vitrine</h3>
+          <p class="muted" itemprop="description">Site rapide, SEO‑friendly, déployé sur votre domaine avec formulaire & statisques.</p>
+          <p class="price">Pack à partir de 390€</p>
+        </div>
+      </div>
+      <ul class="list">
+        <li>Contrat clair & facture.</li>
+        <li>Livrables organisés (Figma/Drive) et droits d'utilisation précisés.</li>
+        <li>Délais raisonnables, retours inclus.</li>
+      </ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">À propos</h2>
+      <div class="grid" style="grid-template-columns:1fr 1.2fr;gap:18px;align-items:center">
+        <img loading="lazy" width="900" height="900" src="/assets/portrait.jpg" alt="Portrait de Charline Verlaine" style="border-radius:20px;border:1px solid rgba(148,163,184,.12)"/>
+        <div>
+          <p>Je crée des identités, des visuels et des mises en scène pour des marques et des indépendants. Mon approche : claire, efficace, et orientée résultat.</p>
+          <p class="muted">Basée en France. Disponible pour missions à distance et déplacements.</p>
+          <div style="display:flex;gap:12px;margin-top:10px">
+            <a class="btn" href="#contact">Travailler ensemble</a>
+            <a class="btn" href="/assets/charline-verlaine-cv.pdf" rel="noopener" target="_blank">Télécharger mon CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="muted">Réponse rapide avec quelques disponibilités.</p>
+      <!-- Formulaire prêt Netlify (static) + fallback mailto -->
+      <form class="card" name="contact" data-netlify="true" netlify method="POST" style="padding:18px" onsubmit="handleSubmit(event)">
+        <input type="hidden" name="form-name" value="contact" />
+        <label>Votre email<br>
+          <input name="email" id="email" type="email" required placeholder="vous@exemple.fr" style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:#0b1026;color:var(--text);outline:none"/>
+        </label>
+        <label style="display:block;margin-top:12px">Message<br>
+          <textarea name="message" id="message" required rows="4" placeholder="Parlez de votre projet..." style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:#0b1026;color:var(--text);outline:none"></textarea>
+        </label>
+        <button class="btn primary" type="submit" style="margin-top:12px">Envoyer</button>
+        <p id="formFeedback" class="muted" style="margin-top:10px"></p>
+      </form>
+      <noscript>
+        <p>Si le formulaire ne s'affiche pas, écrivez‑moi à <a href="mailto:contact@charlineverlaine.fr">contact@charlineverlaine.fr</a>.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <!-- Modales projets (démo) -->
+  <dialog id="p1">
+    <div class="modal-head">
+      <strong>Identité de marque — Marque A</strong>
+      <button class="btn" data-close>Fermer</button>
+    </div>
+    <div class="modal-body">
+      <img loading="lazy" width="1400" height="900" src="/assets/projet-1-detail.jpg" alt="Détails du projet identité visuelle Marque A"/>
+      <p class="muted">Contexte, objectif, rôle, livrables, résultats chiffrés si possible.</p>
+    </div>
+  </dialog>
+  <dialog id="p2">
+    <div class="modal-head">
+      <strong>Campagne social — Startup B</strong>
+      <button class="btn" data-close>Fermer</button>
+    </div>
+    <div class="modal-body">
+      <img loading="lazy" width="1400" height="900" src="/assets/projet-2-detail.jpg" alt="Détails du projet campagne social Startup B"/>
+      <p class="muted">Concept, moodboard, KPIs, extraits.</p>
+    </div>
+  </dialog>
+  <dialog id="p3">
+    <div class="modal-head">
+      <strong>Série éditoriale</strong>
+      <button class="btn" data-close>Fermer</button>
+    </div>
+    <div class="modal-body">
+      <img loading="lazy" width="1400" height="900" src="/assets/projet-3-detail.jpg" alt="Détails du projet série éditoriale"/>
+      <p class="muted">Processus, techniques, publication.</p>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Charline Verlaine — Tous droits réservés · <a href="#">Mentions légales</a> · <a href="/sitemap.xml">Sitemap</a>
+    </div>
+  </footer>
+
+  <!-- === PAGE PROJET DÉTAILLÉE : VALBIOTIS (exemple adaptable) === -->
+  <section id="projet-valbiotis" aria-labelledby="valbio-title" style="border-top:1px solid rgba(148,163,184,.12);padding:80px 0 40px;background:linear-gradient(180deg, rgba(2,6,23,.6) 0%, rgba(2,6,23,0) 100%)">
+    <div class="container">
+      <a class="btn" href="#portfolio" aria-label="Revenir au portfolio">← Retour au portfolio</a>
+      <header style="margin-top:16px">
+        <h2 id="valbio-title" class="h1">Valbiotis — Identité & Système visuel</h2>
+        <p class="muted">Direction artistique : logotype, palette, typographies, usages print & digitaux. Rôle : conception → exécution. Année : 2024.</p>
+      </header>
+
+      <!-- Aperçu couverture -->
+      <figure style="margin:24px 0 32px">
+        <img loading="lazy" width="1400" height="800" src="/assets/valbiotis/cover.jpg" alt="Aperçu de l'identité Valbiotis : logo, couleurs, typo et applications" style="border-radius:20px;border:1px solid rgba(148,163,184,.12)"/>
+      </figure>
+
+      <!-- Grille info -->
+      <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:20px">
+        <div class="card" style="padding:18px">
+          <h3>Contexte & objectifs</h3>
+          <p class="muted">Synthèse en 3–5 lignes : enjeux de marque, public visé, contraintes, livrables.</p>
+          <ul class="list">
+            <li>Clarifier le positionnement (science / naturel / confiance).</li>
+            <li>Créer un système modulable pour supports print & social.</li>
+            <li>Assurer la cohérence internationale.</li>
+          </ul>
+        </div>
+        <aside class="card" style="padding:18px">
+          <h3>Rôle & livrables</h3>
+          <p class="muted">DA, logotype, déclinaisons, kit social, templates, guidelines PDF.</p>
+          <p class="muted">Outils : Figma, Illustrator, Photoshop.</p>
+        </aside>
+      </div>
+
+      <!-- Identité : Logo / Couleurs / Typo -->
+      <section style="margin-top:28px">
+        <h3>Identité</h3>
+        <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+          <!-- LOGO -->
+          <div class="card" style="padding:18px">
+            <h4>Logotype</h4>
+            <div style="background:#0b1026;border:1px dashed rgba(148,163,184,.25);border-radius:16px;display:grid;place-items:center;aspect-ratio:16/9">
+              <!-- Remplacer par un SVG réel -->
+              <img src="/assets/valbiotis/logo.svg" alt="Logotype Valbiotis" style="width:60%;max-height:120px"/>
+            </div>
+            <p class="muted" style="margin-top:8px">Version principale + variantes (clair/sombre, monogramme).</p>
+          </div>
+
+          <!-- PALETTE -->
+          <div class="card" style="padding:18px">
+            <h4>Couleurs</h4>
+            <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:10px">
+              <!-- Éditer les couleurs selon le projet -->
+              <div><div class="sw" style="height:54px;border-radius:12px;background:#0C5C49"></div><small class="muted">Vert #0C5C49</small></div>
+              <div><div class="sw" style="height:54px;border-radius:12px;background:#1AA37A"></div><small class="muted">Menthe #1AA37A</small></div>
+              <div><div class="sw" style="height:54px;border-radius:12px;background:#F2F6F4"></div><small class="muted">Brume #F2F6F4</small></div>
+              <div><div class="sw" style="height:54px;border-radius:12px;background:#0f172a"></div><small class="muted">Noir bleu</small></div>
+              <div><div class="sw" style="height:54px;border-radius:12px;background:#E8EDEA"></div><small class="muted">Gris #E8EDEA</small></div>
+            </div>
+          </div>
+
+          <!-- TYPOGRAPHIE -->
+          <div class="card" style="padding:18px">
+            <h4>Typographies</h4>
+            <p class="muted">Titres — <strong>Inter 700</strong><br/>Texte — <strong>Inter 400</strong> (exemples ci-dessous).</p>
+            <div style="border:1px dashed rgba(148,163,184,.25);border-radius:12px;padding:12px;margin-top:8px">
+              <div style="font-weight:700;font-size:28px;line-height:1.1">Titre Exemple A — Kerning soigné</div>
+              <div style="margin-top:8px;color:var(--muted)">Paragraphe de démonstration sur deux lignes pour valider l'interlignage et la lisibilité sur écran.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Applications -->
+      <section style="margin-top:28px">
+        <h3>Applications</h3>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+          <figure class="card"><img loading="lazy" src="/assets/valbiotis/app-1.jpg" alt="Application 1 : carte de visite"/></figure>
+          <figure class="card"><img loading="lazy" src="/assets/valbiotis/app-2.jpg" alt="Application 2 : post social"/></figure>
+          <figure class="card"><img loading="lazy" src="/assets/valbiotis/app-3.jpg" alt="Application 3 : slide deck"/></figure>
+        </div>
+      </section>
+
+      <!-- Résultats / KPI -->
+      <section style="margin-top:28px">
+        <h3>Résultats</h3>
+        <ul class="list">
+          <li>+X% d'engagement sur les publications de lancement.</li>
+          <li>Temps de création réduit via templates réutilisables.</li>
+          <li>Feedback positif des parties prenantes.</li>
+        </ul>
+      </section>
+
+      <!-- CTA projet -->
+      <section style="margin-top:24px">
+        <div class="card" style="padding:18px;display:flex;justify-content:space-between;align-items:center;gap:14px">
+          <div>
+            <strong>Projet similaire à réaliser ?</strong>
+            <p class="muted" style="margin:4px 0 0">Contact direct, devis rapide, démarrage sous 7 jours.</p>
+          </div>
+          <a class="btn primary" href="#contact">Discuter de votre projet</a>
+        </div>
+      </section>
+
+      <!-- Données structurées du projet -->
+      <script type="application/ld+json">
+      {
+        "@context":"https://schema.org",
+        "@type":"CreativeWork",
+        "name":"Valbiotis — Identité & Système visuel",
+        "creator": {"@type":"Person","name":"Charline Verlaine"},
+        "image":["https://charlineverlaine.fr/assets/valbiotis/cover.jpg"],
+        "about":"Direction artistique : logo, palette, typographies, usages print & digitaux.",
+        "dateCreated":"2024-01-01",
+        "inLanguage":"fr"
+      }
+      </script>
+    </div>
+  </section>
+
+</body>
+</html>
